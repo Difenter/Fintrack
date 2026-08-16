@@ -1,0 +1,10 @@
+{
+  "name": "@fintrack/web",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Fintrack web app — placeholder for Iteration 2 (Next.js)",
+  "scripts": {
+    "dev": "echo 'Web app not yet implemented'",
+    "build": "echo 'Web app not yet implemented'"
+  }
+}

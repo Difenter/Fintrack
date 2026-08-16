@@ -1,0 +1,30 @@
+name: Build Check — API
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'apps/api/**'
+      - 'packages/**'
+  push:
+    branches: [main]
+    paths:
+      - 'apps/api/**'
+      - 'packages/**'
+
+concurrency:
+  group: build-api-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create .env from .env.example
+        run: cp apps/api/.env.example apps/api/.env
+
+      - name: Build Docker image
+        run: docker build -f apps/api/Dockerfile -t fintrack-api:ci .

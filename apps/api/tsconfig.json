@@ -1,0 +1,15 @@
+{
+  "extends": "@fintrack/typescript-config/api",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "strict": true,
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "declaration": false,
+    "declarationMap": false,
+    "sourceMap": true,
+    "paths": {}
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist", "test"]
+}
